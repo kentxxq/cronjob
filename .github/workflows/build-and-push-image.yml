@@ -15,11 +15,11 @@ jobs:
     steps:
       # 检出仓库代码
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       # 登录到DockerHub
       - name: Login to Docker Hub
-        uses: docker/login-action@v2
+        uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
@@ -30,7 +30,7 @@ jobs:
           # fallocate -l 2M ./TestMirrorImage/data.txt
 
       - name: Build and push # 构建并推送
-        uses: docker/build-push-action@v4
+        uses: docker/build-push-action@v7
         with:
           context: ./TestMirrorImage
           push: true
